@@ -46,11 +46,11 @@ Los mini proyectos son tu gimnasio técnico; el portal es el producto que crece.
 **Temas:** herramientas, terminal básica, Git/GitHub
 
 ### Tareas
-- [ ] Instalar VS Code (extensiones: Prettier, ESLint, Live Server)
-- [ ] Instalar Node.js (versión LTS) y verificar con `node -v`
-- [ ] Crear cuenta en GitHub y configurar Git (`user.name`, `user.email`)
-- [ ] Terminal: `cd`, `ls`, `mkdir`, `rm`
-- [ ] Git: `init`, `add`, `commit`, `push`, `clone`
+- [x] Instalar VS Code (extensiones: Prettier, ESLint, Live Server)
+- [x] Instalar Node.js (versión LTS) y verificar con `node -v`
+- [x] Crear cuenta en GitHub y configurar Git (`user.name`, `user.email`)
+- [x] Terminal: `cd`, `ls`, `mkdir`, `rm`
+- [x] Git: `init`, `add`, `commit`, `push`, `clone`
 
 ### Mini proyecto
 - [x] **Repo `roadToDev`**: creado en GitHub, aquí vive este plan y todo tu avance (primer push hecho)
