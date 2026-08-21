@@ -6,8 +6,38 @@
 
 ## Cómo usar este plan
 - Marca las casillas `[x]` al completar cada tarea o proyecto
-- Cada fase termina con un **proyecto integrador** que debe quedar desplegado y con README
-- No avances de fase sin terminar su proyecto integrador
+- Cada fase termina con una entrega del **proyecto norte** que debe quedar desplegada y con README
+- No avances de fase sin terminar su entrega del proyecto norte
+
+---
+
+# Proyecto norte: Portal de Servicios Empresariales
+
+Durante todo el path construiremos **un solo producto con lógica de negocio real**, como en un empleo: un portal donde empresas se registran y solicitan trámites, con un panel administrativo para funcionarios.
+
+### Actores y roles
+- **Visitante:** ve la landing institucional y el catálogo de servicios
+- **Empresa (usuario registrado):** crea cuenta, registra su empresa, solicita trámites, consulta el estado de sus solicitudes
+- **Funcionario/admin:** gestiona las solicitudes entrantes, administra empresas y ve métricas
+
+### Entidades principales
+`usuarios` · `empresas` · `tipos_de_tramite` · `solicitudes` (con estados y documentos)
+
+### Flujo de una solicitud (reglas de negocio)
+`Recibida → En revisión → Aprobada / Rechazada`
+(Ejemplo de regla: no se puede aprobar una solicitud que no pasó por revisión; una renovación solo aplica si la matrícula está activa o vencida.)
+
+### Evolución por fase
+
+| Fase | Entrega del portal |
+|---|---|
+| 1 | **v0 estática:** landing + catálogo de servicios + formularios (HTML/CSS) |
+| 2 | **v1 interactiva:** validaciones reales y flujo simulado con localStorage (JS) |
+| 3 | **v2 SPA:** login simulado, Mis Trámites, panel admin mockeado (React) |
+| 4 | **v3 backend:** API REST con auth por roles y PostgreSQL |
+| 5 | **v4 final:** full-stack completo, desplegado y con tests |
+
+Los mini proyectos son tu gimnasio técnico; el portal es el producto que crece.
 
 ---
 
@@ -23,7 +53,7 @@
 - [ ] Git: `init`, `add`, `commit`, `push`, `clone`
 
 ### Mini proyecto
-- [ ] **Repo `mi-camino-fullstack`**: aquí documentarás todo tu avance con commits
+- [x] **Repo `roadToDev`**: creado en GitHub, aquí vive este plan y todo tu avance (primer push hecho)
 
 ---
 
@@ -44,8 +74,8 @@
 - [ ] **Clon de una landing page real** (ej. Spotify, Netflix) solo con HTML/CSS
 - [ ] **Formulario de registro** con estilos de error y éxito
 
-### Proyecto integrador 1
-- [ ] **Portfolio personal responsive**: secciones (sobre mí, proyectos, contacto), menú hamburguesa en móvil, desplegado en GitHub Pages
+### Proyecto integrador 1 — Portal v0 (estático)
+- [ ] **Portal de Servicios Empresariales (HTML/CSS puro)**: landing institucional, catálogo de servicios con cards (registro de matrícula, renovación, certificados), formularios de registro de empresa y solicitud de trámite, responsive con menú hamburguesa, desplegado en GitHub Pages
 
 ---
 
@@ -69,9 +99,10 @@
 - [ ] **Lista de tareas** con localStorage (agregar, completar, borrar, filtrar)
 - [ ] **Buscador de Pokémon** con PokeAPI (fetch + render dinámico)
 - [ ] **Piedra, papel o tijera** contra la máquina
+- [ ] **Gestor de gastos personales**: ingresos/gastos, totales con `reduce`, filtros por mes
 
-### Proyecto integrador 2
-- [ ] **Gestor de gastos personales**: ingresos/gastos por categoría, totales con `reduce`, filtros por mes, persistencia en localStorage, gráfica simple
+### Proyecto integrador 2 — Portal v1 (interactivo)
+- [ ] **Portal con JavaScript vanilla**: validación real del formulario de registro de empresa, flujo simulado completo de solicitud de trámite persistido en localStorage, sección "Mis Trámites" mostrando estados (`Recibida/En revisión/Aprobada`), buscador y filtros en el catálogo de servicios
 
 ---
 
@@ -93,9 +124,10 @@
 - [ ] **Todo app en React** (migrar la de JavaScript vanilla)
 - [ ] **Buscador de películas** con TMDB API: búsqueda + paginación + detalle
 - [ ] **Quiz interactivo**: preguntas, puntaje y temporizador
+- [ ] **Mini Netflix**: carruseles por categoría, favoritos con Context + localStorage
 
-### Proyecto integrador 3
-- [ ] **Mini Netflix**: home con carruseles por categoría, buscador, página de detalle, favoritos (Context + localStorage), desplegado en Vercel
+### Proyecto integrador 3 — Portal v2 (SPA React)
+- [ ] **Portal en React**: rutas públicas y privadas (React Router), login/logout simulado con Context, dashboard "Mis Trámites" por empresa, panel admin con lista de solicitudes mockeadas y botones de cambio de estado, datos servidos desde un JSON local (simula tu futura API), desplegado en Vercel
 
 ---
 
@@ -117,10 +149,11 @@
 ### Mini proyectos
 - [ ] **API CRUD de notas** (en memoria, sin DB)
 - [ ] **API con registro/login** (JWT + contraseñas hasheadas)
+- [ ] **API REST de biblioteca** (libros + autores + préstamos, con roles)
 - [ ] **Práctica SQL**: escribir 10 consultas con JOIN sobre un dataset de ejemplo
 
-### Proyecto integrador 4
-- [ ] **API REST de biblioteca**: libros + autores + préstamos, PostgreSQL, roles (admin/usuario), validaciones y endpoints documentados en el README
+### Proyecto integrador 4 — API del Portal
+- [ ] **API REST del Portal de Servicios Empresariales**: auth JWT con roles (empresa/admin), CRUD de empresas y trámites, PostgreSQL con tablas relacionadas (`usuarios`, `empresas`, `tipos_de_tramite`, `solicitudes`), transición de estados con reglas de negocio, validaciones y endpoints documentados en el README
 
 ---
 
@@ -136,25 +169,25 @@
 - [ ] Deploy: backend en Render/Railway, frontend en Vercel/Netlify
 - [ ] README profesional: descripción, stack, instalación, capturas
 
-### Proyecto final integrador (elige uno)
-- [ ] **Gestor de tareas estilo Trello** (tableros, columnas, tarjetas)
-- [ ] **Blog con panel de administración**
-- [ ] **App de reservas/citas**
+### Proyecto final — Portal v4 (full-stack completo)
+- [ ] **Portal de Servicios Empresariales desplegado**: React + Express + PostgreSQL conectados de punta a punta
 
 Requisitos mínimos del proyecto final:
-- [ ] Registro/login con JWT y roles
+- [ ] Registro/login con JWT y roles (empresa y funcionario/admin)
+- [ ] Flujo completo de trámite: solicitud → revisión → aprobación/rechazo, con reglas de negocio
 - [ ] CRUD completo de al menos 2 entidades relacionadas
+- [ ] Panel admin con métricas básicas (solicitudes por estado, por servicio)
 - [ ] React con rutas protegidas y manejo de estados de carga/error
 - [ ] Base de datos PostgreSQL
-- [ ] Tests básicos de una parte crítica
+- [ ] Tests básicos de una parte crítica (ej. transición de estados)
 - [ ] Desplegado y accesible públicamente
-- [ ] README con capturas y explicación técnica
+- [ ] README con capturas, stack y explicación técnica
 
 ---
 
 ## Fase 6 — Preparación para buscar empleo (continua desde la semana 24)
 
-- [ ] Pulir el portfolio (reconstruir el integrador 1 con React)
+- [ ] Crear tu portfolio personal (con React) presentando el Portal como proyecto estrella
 - [ ] LinkedIn actualizado + CV de una página
 - [ ] Buen README en cada proyecto del portafolio
 - [ ] 2–3 ejercicios lógicos por semana (Codewars / LeetCode nivel fácil)
